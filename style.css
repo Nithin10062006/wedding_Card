@@ -1,0 +1,488 @@
+/* ============================================================
+   WEDDING CARD — PREMIUM GOLD THEME
+   HTML & CSS ONLY
+   ============================================================ */
+
+/* ---- RESET & BASE ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { font-size: 16px; }
+
+body {
+  font-family: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+  background: #1a1206;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   PAGE BACKGROUND
+   ============================================================ */
+.page-bg {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(200,160,40,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(200,130,30,0.15) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 50%, rgba(100,60,10,0.5)  0%, transparent 80%),
+    #16100a;
+  padding: 40px 20px;
+}
+
+/* ============================================================
+   FLOATING PETALS
+   ============================================================ */
+.petal {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle, #f0c040 30%, #c9a22700 100%);
+  border-radius: 50% 0 50% 0;
+  opacity: 0;
+  animation: petalFall 12s ease-in infinite;
+  pointer-events: none;
+}
+.p1  { left:  8%; animation-delay: 0s;   animation-duration: 11s; width: 12px; height:12px; }
+.p2  { left: 22%; animation-delay: 2.5s; animation-duration: 14s; }
+.p3  { left: 40%; animation-delay: 1s;   animation-duration: 10s; width: 8px;  height:8px;  }
+.p4  { left: 60%; animation-delay: 3.5s; animation-duration: 13s; }
+.p5  { left: 75%; animation-delay: 0.8s; animation-duration: 15s; width: 14px; height:14px; }
+.p6  { left: 90%; animation-delay: 4s;   animation-duration: 11s; width: 9px;  height:9px;  }
+
+@keyframes petalFall {
+  0%   { transform: translateY(-60px) rotate(0deg);   opacity: 0;   }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0;   }
+}
+
+/* ============================================================
+   CARD WRAPPER — subtle hover lift
+   ============================================================ */
+.card-wrapper {
+  perspective: 1200px;
+}
+
+/* ============================================================
+   THE CARD
+   ============================================================ */
+.card {
+  position: relative;
+  width: 580px;
+  max-width: 96vw;
+  background: linear-gradient(
+    168deg,
+    #fffde7 0%,
+    #fff9c4 12%,
+    #fffae8 30%,
+    #fff8d6 55%,
+    #fef6c8 75%,
+    #fff9d8 100%
+  );
+  padding: 48px 52px 44px;
+  border-radius: 4px;
+
+  /* Layered box shadows for depth */
+  box-shadow:
+    0 0 0 1px #c9a22740,
+    0 2px 6px rgba(100,60,10,0.15),
+    0 8px 30px rgba(100,60,10,0.25),
+    0 24px 80px rgba(50,30,5,0.40),
+    inset 0 0 60px rgba(200,160,40,0.06);
+
+  /* Subtle paper texture via gradient */
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(180,140,30,0.04) 28px,
+      rgba(180,140,30,0.04) 29px
+    ),
+    linear-gradient(
+      168deg,
+      #fffde7 0%, #fff9c4 12%, #fffae8 30%, #fff8d6 55%, #fef6c8 75%, #fff9d8 100%
+    );
+
+  animation: cardFloat 6s ease-in-out infinite;
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px) rotateY(1deg);
+  box-shadow:
+    0 0 0 1px #c9a22760,
+    0 4px 12px rgba(100,60,10,0.20),
+    0 16px 50px rgba(100,60,10,0.30),
+    0 40px 100px rgba(50,30,5,0.50),
+    inset 0 0 60px rgba(200,160,40,0.06);
+}
+
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-5px); }
+}
+
+/* ============================================================
+   CORNER ORNAMENTS
+   ============================================================ */
+.corner-ornament {
+  position: absolute;
+  font-size: 26px;
+  color: #c9a227;
+  text-shadow: 0 0 8px rgba(200,160,40,0.5);
+  line-height: 1;
+}
+.top-left     { top: 14px;    left: 14px;   }
+.top-right    { top: 14px;    right: 14px;  transform: scaleX(-1); }
+.bottom-left  { bottom: 14px; left: 14px;   transform: scaleY(-1); }
+.bottom-right { bottom: 14px; right: 14px;  transform: scale(-1,-1); }
+
+/* ============================================================
+   BORDER LINE CLUSTERS
+   ============================================================ */
+.border-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px 0;
+}
+.border-lines .line {
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, #c9a227 20%, #f0c840 50%, #c9a227 80%, transparent 100%);
+}
+.border-lines .line.thick { height: 1.8px; opacity: 0.85; }
+.border-lines .line.thin  { height: 0.8px; opacity: 0.55; }
+
+/* ============================================================
+   FLORAL SVG HEADER / FOOTER
+   ============================================================ */
+.floral-header, .floral-footer {
+  text-align: center;
+  margin: 10px 0 2px;
+}
+.floral-svg {
+  width: 100%;
+  max-width: 420px;
+  opacity: 0.9;
+}
+.floral-svg.flipped { transform: scaleY(-1); }
+
+/* ============================================================
+   TEXT — PRE-HEADER
+   ============================================================ */
+.pre-header {
+  text-align: center;
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #8a6a10;
+  margin: 10px 0 4px;
+}
+
+.request-line {
+  text-align: center;
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: #6b5010;
+  letter-spacing: 0.04em;
+  margin: 2px 0 12px;
+}
+
+/* ============================================================
+   NAMES BLOCK
+   ============================================================ */
+.names-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 4px 0 6px;
+  flex-wrap: wrap;
+}
+
+.bride-name,
+.groom-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  line-height: 1;
+  background: linear-gradient(135deg, #7a5800 0%, #c9a227 35%, #f5d060 55%, #c9a227 75%, #7a5800 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 4px rgba(100,60,10,0.30));
+  animation: nameSHimmer 4s ease infinite alternate;
+}
+
+@keyframes nameSHimmer {
+  from { filter: drop-shadow(0 2px 4px rgba(100,60,10,0.25)); }
+  to   { filter: drop-shadow(0 2px 10px rgba(200,160,40,0.5)); }
+}
+
+.ampersand-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+}
+
+.ampersand {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  background: linear-gradient(135deg, #7a5800, #f5d060, #7a5800);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0.85;
+}
+
+/* Wedding rings icon */
+.amp-rings {
+  display: flex;
+  gap: -4px;
+  margin-top: 2px;
+}
+.ring {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid #c9a227;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(200,160,40,0.5);
+}
+.ring.left-ring  { transform: translateX(6px); }
+.ring.right-ring { transform: translateX(-6px); }
+
+/* ============================================================
+   FAMILY NAMES
+   ============================================================ */
+.family-names {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: #8a6a10;
+  letter-spacing: 0.05em;
+  margin: 2px 0 10px;
+}
+
+/* ============================================================
+   ORNAMENT DIVIDER
+   ============================================================ */
+.ornament-divider {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0 12px;
+}
+
+/* ============================================================
+   EVENT (DATE/TIME) BLOCK
+   ============================================================ */
+.event-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 8px auto;
+  width: fit-content;
+  border: 1px solid rgba(200,162,39,0.35);
+  border-radius: 3px;
+  padding: 12px 28px;
+  background: linear-gradient(135deg, rgba(200,162,39,0.06) 0%, rgba(255,250,200,0.15) 50%, rgba(200,162,39,0.06) 100%);
+  box-shadow: inset 0 0 20px rgba(200,165,40,0.08), 0 2px 8px rgba(100,60,10,0.12);
+  position: relative;
+}
+
+/* subtle corner ticks on event block */
+.event-block::before,
+.event-block::after {
+  content: '';
+  position: absolute;
+  width: 12px; height: 12px;
+  border-top: 1.5px solid #c9a227;
+  border-left: 1.5px solid #c9a227;
+}
+.event-block::before { top: -1px; left: -1px; }
+.event-block::after  { bottom: -1px; right: -1px; transform: rotate(180deg); }
+
+.event-col {
+  text-align: center;
+  padding: 0 20px;
+}
+.event-divider-v {
+  width: 1px;
+  height: 54px;
+  background: linear-gradient(to bottom, transparent, #c9a227, transparent);
+  opacity: 0.7;
+}
+.event-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #a07c1a;
+  margin-bottom: 2px;
+}
+.event-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #6b4e0a;
+  letter-spacing: 0.04em;
+}
+.event-day-num {
+  font-family: 'Cinzel', serif;
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1;
+  background: linear-gradient(135deg, #7a5800, #c9a227, #f0d060, #c9a227, #7a5800);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.event-month {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: #a07c1a;
+  margin-top: 2px;
+}
+
+/* ============================================================
+   CEREMONY "AT"
+   ============================================================ */
+.ceremony-at {
+  text-align: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.5rem;
+  color: #b08a18;
+  margin: 6px 0 2px;
+}
+
+/* ============================================================
+   VENUE BLOCK
+   ============================================================ */
+.venue-block {
+  text-align: center;
+  margin: 4px 0 10px;
+}
+.venue-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #5c3d08;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.venue-address {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: #8a6a10;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   RSVP BLOCK
+   ============================================================ */
+.rsvp-block {
+  margin: 8px auto 10px;
+  width: fit-content;
+  text-align: center;
+  padding: 10px 32px;
+  border: 1px solid rgba(200,162,39,0.4);
+  border-radius: 2px;
+  background: rgba(200,165,40,0.05);
+  position: relative;
+}
+.rsvp-block::before,
+.rsvp-block::after {
+  content: '';
+  position: absolute;
+  width: 10px; height: 10px;
+  border-bottom: 1.5px solid #c9a227;
+  border-right: 1.5px solid #c9a227;
+}
+.rsvp-block::before { top: -1px; right: -1px; transform: rotate(180deg) scaleX(-1); border-bottom:0; border-right:0; border-top: 1.5px solid #c9a227; border-left: 1.5px solid #c9a227; }
+.rsvp-block::after  { bottom: -1px; right: -1px; }
+
+.rsvp-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #a07c1a;
+}
+.rsvp-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #6b4e0a;
+  margin: 2px 0;
+}
+.rsvp-contact {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.8rem;
+  color: #8a6a10;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   BOTTOM QUOTE
+   ============================================================ */
+.bottom-note {
+  text-align: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.32rem;
+  color: #9a7415;
+  margin: 8px 0 10px;
+  letter-spacing: 0.03em;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 620px) {
+  .card { padding: 34px 24px 30px; }
+  .event-col { padding: 0 12px; }
+  .corner-ornament { font-size: 20px; }
+}
+
+@media (max-width: 400px) {
+  .bride-name, .groom-name { font-size: 2.4rem; }
+  .event-block { padding: 10px 8px; }
+  .event-col { padding: 0 8px; }
+}
+
+/* ============================================================
+   PRINT STYLES — clean print output
+   ============================================================ */
+@media print {
+  body, .page-bg {
+    background: none !important;
+    min-height: unset;
+  }
+  .petal { display: none; }
+  .card {
+    box-shadow: none !important;
+    animation: none !important;
+    border: 1px solid #c9a227;
+  }
+}
